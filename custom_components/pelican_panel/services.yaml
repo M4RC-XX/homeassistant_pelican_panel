@@ -1,0 +1,18 @@
+send_command:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: pelican_panel
+    server_id:
+      required: false
+      advanced: true
+      example: "a1b2c3d4"
+      selector:
+        text:
+    command:
+      required: true
+      example: "say Server restarting in 5 minutes"
+      selector:
+        text:

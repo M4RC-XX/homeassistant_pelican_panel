@@ -1,0 +1,209 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Pelican Panel",
+        "description": "Enter your Pelican Panel URL and a Client API Key (from Profile → API Keys).",
+        "data": {
+          "panel_url": "Panel URL",
+          "api_key": "Client API Key",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "panel_url": "Base URL of your Pelican Panel, e.g. https://panel.example.com",
+          "api_key": "Client API key (usually starts with pacc_)",
+          "verify_ssl": "Disable only if your panel uses a self-signed certificate"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Pelican Panel",
+        "description": "The API key for {panel_url} is invalid or has expired. Please enter a new Client API Key.",
+        "data": {
+          "api_key": "Client API Key"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Pelican Panel",
+        "description": "Update your Pelican Panel URL or Client API Key without losing existing entities or history.",
+        "data": {
+          "panel_url": "Panel URL",
+          "api_key": "Client API Key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the Pelican Panel. Check the URL, network, and SSL setting.",
+      "invalid_auth": "Authentication failed. Please check your Client API Key.",
+      "invalid_url": "Invalid URL. Please include http:// or https://.",
+      "unknown": "An unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This Pelican Panel account is already configured.",
+      "reauth_successful": "Re-authentication was successful.",
+      "reconfigure_successful": "Reconfiguration was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Pelican Panel Options",
+        "description": "Configure polling behavior and server visibility. Note: Pelican Panel caches resource stats for 20 seconds.",
+        "data": {
+          "update_interval": "Update interval (seconds)",
+          "server_type": "Visible servers",
+          "verify_ssl": "Verify SSL certificate"
+        }
+      }
+    }
+  },
+  "selector": {
+    "server_type": {
+      "options": {
+        "default": "Own & shared servers (default)",
+        "owner": "Only owned servers",
+        "admin-all": "All panel servers (admin)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "created": "Created",
+          "starting": "Starting",
+          "running": "Running",
+          "restarting": "Restarting",
+          "exited": "Exited",
+          "paused": "Paused",
+          "dead": "Dead",
+          "removing": "Removing",
+          "stopping": "Stopping",
+          "offline": "Offline",
+          "missing": "Missing",
+          "installing": "Installing",
+          "install_failed": "Install failed",
+          "reinstall_failed": "Reinstall failed",
+          "suspended": "Suspended",
+          "restoring_backup": "Restoring backup",
+          "transferring": "Transferring",
+          "maintenance": "Node maintenance",
+          "unknown": "Unknown"
+        }
+      },
+      "cpu_usage": {
+        "name": "CPU usage"
+      },
+      "memory_usage": {
+        "name": "Memory usage"
+      },
+      "disk_usage": {
+        "name": "Disk usage"
+      },
+      "network_in": {
+        "name": "Network in"
+      },
+      "network_out": {
+        "name": "Network out"
+      },
+      "uptime": {
+        "name": "Uptime"
+      },
+      "memory_max": {
+        "name": "Memory limit"
+      },
+      "disk_max": {
+        "name": "Disk limit"
+      },
+      "backup_limit": {
+        "name": "Backup limit"
+      },
+      "database_limit": {
+        "name": "Database limit"
+      },
+      "allocations": {
+        "name": "Allocations"
+      },
+      "egg": {
+        "name": "Egg"
+      },
+      "image": {
+        "name": "Docker image"
+      },
+      "node": {
+        "name": "Node"
+      },
+      "cpu_limit": {
+        "name": "CPU limit"
+      },
+      "disk_io_read": {
+        "name": "Disk I/O read"
+      },
+      "disk_io_write": {
+        "name": "Disk I/O write"
+      }
+    },
+    "binary_sensor": {
+      "running": {
+        "name": "Running"
+      },
+      "node_maintenance": {
+        "name": "Node maintenance"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Start"
+      },
+      "stop": {
+        "name": "Stop"
+      },
+      "restart": {
+        "name": "Restart"
+      },
+      "kill": {
+        "name": "Kill"
+      }
+    }
+  },
+  "services": {
+    "send_command": {
+      "name": "Send console command",
+      "description": "Send a console command to a running Pelican Panel server.",
+      "fields": {
+        "device_id": {
+          "name": "Server device",
+          "description": "The Pelican Panel server device to send the command to."
+        },
+        "server_id": {
+          "name": "Server identifier",
+          "description": "Optional short server identifier (e.g. a1b2c3d4) if not selecting a device."
+        },
+        "command": {
+          "name": "Command",
+          "description": "Console command to execute on the server."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Authentication with Pelican Panel failed. Please update your Client API Key."
+    },
+    "power_action_failed": {
+      "message": "Failed to send power action '{action}' to server {server_id}."
+    },
+    "command_failed": {
+      "message": "Failed to send console command to server {server_id}. Make sure the server is online."
+    },
+    "server_not_found": {
+      "message": "The specified Pelican Panel server could not be found."
+    },
+    "missing_target": {
+      "message": "Either a server device (device_id) or a server identifier (server_id) must be provided."
+    },
+    "empty_command": {
+      "message": "The console command must not be empty."
+    }
+  }
+}

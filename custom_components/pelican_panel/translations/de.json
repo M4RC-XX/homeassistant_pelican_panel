@@ -1,0 +1,209 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit Pelican Panel verbinden",
+        "description": "Gib deine Pelican Panel URL und einen Client API Key ein (unter Profil → API Keys).",
+        "data": {
+          "panel_url": "Panel URL",
+          "api_key": "Client API Key",
+          "verify_ssl": "SSL-Zertifikat überprüfen"
+        },
+        "data_description": {
+          "panel_url": "Basis-URL deines Pelican Panels, z. B. https://panel.deinedomain.de",
+          "api_key": "Client API Key (beginnt in der Regel mit pacc_)",
+          "verify_ssl": "Nur deaktivieren, wenn dein Panel ein selbstsigniertes Zertifikat nutzt"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Pelican Panel erneut authentifizieren",
+        "description": "Der API Key für {panel_url} ist ungültig oder abgelaufen. Bitte gib einen neuen Client API Key ein.",
+        "data": {
+          "api_key": "Client API Key"
+        }
+      },
+      "reconfigure": {
+        "title": "Pelican Panel neu konfigurieren",
+        "description": "Aktualisiere Panel URL oder Client API Key, ohne bestehende Entitäten oder Verlaufsdaten zu verlieren.",
+        "data": {
+          "panel_url": "Panel URL",
+          "api_key": "Client API Key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Pelican Panel fehlgeschlagen. Prüfe URL, Netzwerk und SSL-Einstellung.",
+      "invalid_auth": "Authentifizierung fehlgeschlagen. Bitte prüfe deinen Client API Key.",
+      "invalid_url": "Ungültige URL. Bitte inkl. http:// oder https:// angeben.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+    },
+    "abort": {
+      "already_configured": "Dieser Pelican Panel Account ist bereits eingerichtet.",
+      "reauth_successful": "Erneute Authentifizierung erfolgreich.",
+      "reconfigure_successful": "Neukonfiguration erfolgreich."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Pelican Panel Optionen",
+        "description": "Konfiguriere das Abfrageintervall und die Server-Auswahl. Hinweis: Pelican Panel cached Ressourcen-Werte serverseitig für 20 Sekunden.",
+        "data": {
+          "update_interval": "Abfrageintervall (Sekunden)",
+          "server_type": "Sichtbare Server",
+          "verify_ssl": "SSL-Zertifikat überprüfen"
+        }
+      }
+    }
+  },
+  "selector": {
+    "server_type": {
+      "options": {
+        "default": "Eigene & geteilte Server (Standard)",
+        "owner": "Nur eigene Server",
+        "admin-all": "Alle Panel-Server (Admin)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "created": "Erstellt",
+          "starting": "Startet",
+          "running": "Läuft",
+          "restarting": "Startet neu",
+          "exited": "Beendet",
+          "paused": "Pausiert",
+          "dead": "Abgestürzt",
+          "removing": "Wird entfernt",
+          "stopping": "Stoppt",
+          "offline": "Offline",
+          "missing": "Nicht gefunden",
+          "installing": "Wird installiert",
+          "install_failed": "Installation fehlgeschlagen",
+          "reinstall_failed": "Neuinstallation fehlgeschlagen",
+          "suspended": "Gesperrt",
+          "restoring_backup": "Backup wird wiederhergestellt",
+          "transferring": "Wird übertragen",
+          "maintenance": "Node-Wartung",
+          "unknown": "Unbekannt"
+        }
+      },
+      "cpu_usage": {
+        "name": "CPU-Auslastung"
+      },
+      "memory_usage": {
+        "name": "RAM-Auslastung"
+      },
+      "disk_usage": {
+        "name": "Speicher-Auslastung"
+      },
+      "network_in": {
+        "name": "Netzwerk eingehend"
+      },
+      "network_out": {
+        "name": "Netzwerk ausgehend"
+      },
+      "uptime": {
+        "name": "Laufzeit"
+      },
+      "memory_max": {
+        "name": "RAM-Limit"
+      },
+      "disk_max": {
+        "name": "Speicher-Limit"
+      },
+      "backup_limit": {
+        "name": "Backup-Limit"
+      },
+      "database_limit": {
+        "name": "Datenbank-Limit"
+      },
+      "allocations": {
+        "name": "Allocations"
+      },
+      "egg": {
+        "name": "Egg"
+      },
+      "image": {
+        "name": "Docker-Image"
+      },
+      "node": {
+        "name": "Node"
+      },
+      "cpu_limit": {
+        "name": "CPU-Limit"
+      },
+      "disk_io_read": {
+        "name": "Disk I/O Lesen"
+      },
+      "disk_io_write": {
+        "name": "Disk I/O Schreiben"
+      }
+    },
+    "binary_sensor": {
+      "running": {
+        "name": "Aktiv"
+      },
+      "node_maintenance": {
+        "name": "Node-Wartung"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Starten"
+      },
+      "stop": {
+        "name": "Stoppen"
+      },
+      "restart": {
+        "name": "Neustarten"
+      },
+      "kill": {
+        "name": "Erzwingen (Kill)"
+      }
+    }
+  },
+  "services": {
+    "send_command": {
+      "name": "Konsolenbefehl senden",
+      "description": "Sendet einen Konsolenbefehl an einen laufenden Pelican Panel Server.",
+      "fields": {
+        "device_id": {
+          "name": "Server-Gerät",
+          "description": "Das Pelican Panel Server-Gerät, an das der Befehl gesendet wird."
+        },
+        "server_id": {
+          "name": "Server-Kennung",
+          "description": "Optionale kurze Server-Kennung (z. B. a1b2c3d4), falls kein Gerät ausgewählt wird."
+        },
+        "command": {
+          "name": "Befehl",
+          "description": "Der auszuführende Konsolenbefehl."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Authentifizierung beim Pelican Panel fehlgeschlagen. Bitte aktualisiere deinen Client API Key."
+    },
+    "power_action_failed": {
+      "message": "Power-Aktion '{action}' konnte nicht an Server {server_id} gesendet werden."
+    },
+    "command_failed": {
+      "message": "Konsolenbefehl konnte nicht an Server {server_id} gesendet werden. Stelle sicher, dass der Server online ist."
+    },
+    "server_not_found": {
+      "message": "Der angegebene Pelican Panel Server wurde nicht gefunden."
+    },
+    "missing_target": {
+      "message": "Entweder ein Server-Gerät (device_id) oder eine Server-Kennung (server_id) muss angegeben werden."
+    },
+    "empty_command": {
+      "message": "Der Konsolenbefehl darf nicht leer sein."
+    }
+  }
+}

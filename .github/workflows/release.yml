@@ -1,0 +1,26 @@
+name: Build HACS Release ZIP
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create pelican_panel.zip for HACS zip_release
+        run: |
+          cd custom_components/pelican_panel
+          zip -r ../../pelican_panel.zip .
+
+      - name: Upload pelican_panel.zip to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" pelican_panel.zip --clobber
