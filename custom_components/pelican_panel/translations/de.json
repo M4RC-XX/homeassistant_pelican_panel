@@ -191,7 +191,7 @@
       "message": "Authentifizierung beim Pelican Panel fehlgeschlagen. Bitte aktualisiere deinen Client API Key."
     },
     "power_action_failed": {
-      "message": "Power-Aktion '{action}' konnte nicht an Server {server_id} gesendet werden."
+      "message": "Power-Aktion {action} konnte nicht an Server {server_id} gesendet werden."
     },
     "command_failed": {
       "message": "Konsolenbefehl konnte nicht an Server {server_id} gesendet werden. Stelle sicher, dass der Server online ist."

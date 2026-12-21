@@ -58,6 +58,7 @@ class TestIntegrationMetadata(unittest.TestCase):
             raw = path.read_text("utf-8")
             self.assertNotIn("http://", raw, f"Literal URL found in {path.name}")
             self.assertNotIn("https://", raw, f"Literal URL found in {path.name}")
+            self.assertNotIn("'{", raw, f"Single-quoted placeholder found in {path.name}")
 
     def test_brand_image_dimensions_meet_hassfest_rules(self) -> None:
         brand_dir = COMPONENT_DIR / "brand"
