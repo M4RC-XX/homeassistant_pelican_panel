@@ -1,6 +1,10 @@
 {
   "domain": "pelican_panel",
   "name": "Pelican Panel",
+  "categories": [
+    "computers_network.nas_servers",
+    "computers_network.monitoring"
+  ],
   "codeowners": ["@M4RC-XX"],
   "config_flow": true,
   "dependencies": [],

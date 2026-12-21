@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import json
 from pathlib import Path
+import struct
 import unittest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +23,7 @@ class TestIntegrationMetadata(unittest.TestCase):
         self.assertEqual(manifest["domain"], "pelican_panel")
         self.assertTrue(manifest["config_flow"])
         self.assertEqual(manifest["integration_type"], "hub")
+        self.assertTrue(manifest.get("categories"))
 
     def test_hacs_json_has_no_deprecated_keys(self) -> None:
         hacs = json.loads((REPO_ROOT / "hacs.json").read_text("utf-8"))
@@ -47,6 +49,30 @@ class TestIntegrationMetadata(unittest.TestCase):
 
         self.assertEqual(_collect_paths(strings), _collect_paths(en))
         self.assertEqual(_collect_paths(strings), _collect_paths(de))
+
+        for path in (
+            COMPONENT_DIR / "strings.json",
+            COMPONENT_DIR / "translations" / "en.json",
+            COMPONENT_DIR / "translations" / "de.json",
+        ):
+            raw = path.read_text("utf-8")
+            self.assertNotIn("http://", raw, f"Literal URL found in {path.name}")
+            self.assertNotIn("https://", raw, f"Literal URL found in {path.name}")
+
+    def test_brand_image_dimensions_meet_hassfest_rules(self) -> None:
+        brand_dir = COMPONENT_DIR / "brand"
+
+        def _png_size(path: Path) -> tuple[int, int]:
+            data = path.read_bytes()
+            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+            return struct.unpack(">II", data[16:24])
+
+        self.assertEqual(_png_size(brand_dir / "icon.png"), (256, 256))
+        self.assertEqual(_png_size(brand_dir / "icon@2x.png"), (512, 512))
+        logo_w, logo_h = _png_size(brand_dir / "logo.png")
+        self.assertTrue(128 <= min(logo_w, logo_h) <= 256)
+        logo2x_w, logo2x_h = _png_size(brand_dir / "logo@2x.png")
+        self.assertTrue(256 <= min(logo2x_w, logo2x_h) <= 512)
 
     def test_all_python_files_parse_cleanly(self) -> None:
         for py_file in COMPONENT_DIR.glob("*.py"):

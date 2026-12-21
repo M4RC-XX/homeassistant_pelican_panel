@@ -10,7 +10,7 @@
           "verify_ssl": "Verify SSL certificate"
         },
         "data_description": {
-          "panel_url": "Base URL of your Pelican Panel, e.g. https://panel.example.com",
+          "panel_url": "Base URL of your Pelican Panel (without trailing slash)",
           "api_key": "Client API key (usually starts with pacc_)",
           "verify_ssl": "Disable only if your panel uses a self-signed certificate"
         }
@@ -34,7 +34,7 @@
     "error": {
       "cannot_connect": "Could not connect to the Pelican Panel. Check the URL, network, and SSL setting.",
       "invalid_auth": "Authentication failed. Please check your Client API Key.",
-      "invalid_url": "Invalid URL. Please include http:// or https://.",
+      "invalid_url": "Invalid URL. Please include the protocol (http or https) and hostname.",
       "unknown": "An unexpected error occurred."
     },
     "abort": {

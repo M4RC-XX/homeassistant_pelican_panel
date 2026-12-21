@@ -10,7 +10,7 @@
           "verify_ssl": "SSL-Zertifikat überprüfen"
         },
         "data_description": {
-          "panel_url": "Basis-URL deines Pelican Panels, z. B. https://panel.deinedomain.de",
+          "panel_url": "Basis-URL deines Pelican Panels (ohne abschließenden Schrägstrich)",
           "api_key": "Client API Key (beginnt in der Regel mit pacc_)",
           "verify_ssl": "Nur deaktivieren, wenn dein Panel ein selbstsigniertes Zertifikat nutzt"
         }
@@ -34,7 +34,7 @@
     "error": {
       "cannot_connect": "Verbindung zum Pelican Panel fehlgeschlagen. Prüfe URL, Netzwerk und SSL-Einstellung.",
       "invalid_auth": "Authentifizierung fehlgeschlagen. Bitte prüfe deinen Client API Key.",
-      "invalid_url": "Ungültige URL. Bitte inkl. http:// oder https:// angeben.",
+      "invalid_url": "Ungültige URL. Bitte Protokoll (http oder https) und Hostname angeben.",
       "unknown": "Ein unerwarteter Fehler ist aufgetreten."
     },
     "abort": {
